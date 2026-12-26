@@ -1,0 +1,7 @@
+---
+interface Props { label: string; images: { src: string; alt: string }[]; }
+const { label, images } = Astro.props;
+---
+<section class="screenshots" aria-label={label} tabindex="0">
+  {images.map(({ src, alt }) => <img src={src} alt={alt} width="780" height="1695" loading="lazy" decoding="async" />)}
+</section>

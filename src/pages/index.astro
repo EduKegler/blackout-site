@@ -1,17 +1,32 @@
 ---
 import Page from '../layouts/Page.astro';
+import HomeHead from '../components/HomeHead.astro';
+import Screenshots from '../components/Screenshots.astro';
+import { appStoreUrl, googlePlayUrl } from '../site';
+const description = 'Swallow the city, grow and devour smaller rivals before time runs out. Free black hole game with three maps, fifteen rivals and offline matches.';
+const screenshots = [
+  { src: '/screenshots/en-1.webp', alt: 'Farm map: two black holes on the grass next to a dirt road, with cows, pigs and sheep around them. Caption: Swallow!' },
+  { src: '/screenshots/en-2.webp', alt: 'City map: a black hole swallowing a yellow vehicle beside the tram tracks, near a park and a pink car. Caption: Grow!' },
+  { src: '/screenshots/en-3.webp', alt: 'Amusement park: a black hole at the foot of a lamp post, with bumper cars behind it and people running. Caption: City life!' },
+];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-<Page title="Three maps, fifteen rivals" description="Voidy is a black hole game for iPhone, iPad and Android. Matches against fifteen rivals on three maps." other="/pt/">
+<Page title="Voidy: black hole game for iPhone and Android" description={description} other="/pt/">
+  <HomeHead slot="head" description={description} screenshots={screenshots.map(({ src }) => src)} genre={['Casual', 'Action']} />
   <section class="hero">
     <div>
       <p class="eyebrow">iPhone, iPad and Android.</p>
       <h1>Three maps.<br />Fifteen rivals.<br /><span>Your black hole.</span></h1>
       <p class="lead">Swallow the city, grow, and devour smaller rivals before time runs out. Neon Harbor, Christmas City and Farm.</p>
-      <a class="button" href={`${base}/support/`}>Need help? <span aria-hidden="true">↗</span></a>
+      <div class="stores">
+        <a class="button" href={appStoreUrl}>App Store <span aria-hidden="true">↗</span></a>
+        <a class="button" href={googlePlayUrl}>Google Play <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="note">Free, with ads between matches. <a href={`${base}/support/`}>Need help?</a></p>
     </div>
     <div class="orbit" aria-hidden="true"><div class="hole"></div><span class="object one"></span><span class="object two"></span><span class="object three"></span></div>
   </section>
+  <Screenshots label="Game screenshots" images={screenshots} />
   <section class="facts" aria-label="About the game">
     <div><h2>Play offline</h2><p>Matches run without internet. No account to start.</p></div>
     <div><h2>Three maps</h2><p>Neon Harbor, Christmas City and Farm. Objects to swallow and rivals to face.</p></div>
