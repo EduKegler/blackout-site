@@ -1,8 +1,8 @@
 ---
 import site from '../../site.config.json';
 import { appStoreUrl, googlePlayUrl } from '../site';
-interface Props { description: string; genre: string[]; }
-const { description, genre } = Astro.props;
+interface Props { description: string; genre: string[]; screenshots: string[]; }
+const { description, genre, screenshots } = Astro.props;
 const free = { '@type': 'Offer', price: '0', priceCurrency: 'USD' };
 const game = {
   '@context': 'https://schema.org',
@@ -10,6 +10,8 @@ const game = {
   name: 'Voidy',
   url: new URL(Astro.url.pathname, Astro.site).href,
   description,
+  image: new URL('/share.jpg', Astro.site).href,
+  screenshot: screenshots.map(src => new URL(src, Astro.site).href),
   genre,
   applicationCategory: 'GameApplication',
   gamePlatform: ['iPhone', 'iPad', 'Android'],

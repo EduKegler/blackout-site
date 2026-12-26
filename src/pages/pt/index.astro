@@ -1,12 +1,18 @@
 ---
 import Page from '../../layouts/Page.astro';
 import HomeHead from '../../components/HomeHead.astro';
+import Screenshots from '../../components/Screenshots.astro';
 import { appStoreUrl, googlePlayUrl } from '../../site';
 const description = 'Engula a cidade, cresça e devore os rivais menores antes do tempo acabar. Jogo grátis com três mapas, quinze rivais e partidas offline.';
+const screenshots = [
+  { src: '/screenshots/pt-1.webp', alt: 'Mapa da fazenda: um buraco negro engolindo um fardo de feno, perto de um moinho de água e de caixas de maçã. Legenda: Devore!' },
+  { src: '/screenshots/pt-2.webp', alt: 'Mapa da cidade: um buraco negro engolindo um veículo amarelo ao lado dos trilhos do bonde, perto de um parque e de um carro rosa. Legenda: Cresça!' },
+  { src: '/screenshots/pt-3.webp', alt: 'Parque de diversões: um buraco negro ao pé de um poste, com carrinhos de bate-bate atrás e pessoas correndo. Legenda: Cidade viva!' },
+];
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Page lang="pt" title="Voidy: jogo de buraco negro para iPhone e Android" description={description} other="/">
-  <HomeHead slot="head" description={description} genre={['Casual', 'Ação']} />
+  <HomeHead slot="head" description={description} screenshots={screenshots.map(({ src }) => src)} genre={['Casual', 'Ação']} />
   <section class="hero">
     <div>
       <p class="eyebrow">iPhone, iPad e Android.</p>
@@ -20,6 +26,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </div>
     <div class="orbit" aria-hidden="true"><div class="hole"></div><span class="object one"></span><span class="object two"></span><span class="object three"></span></div>
   </section>
+  <Screenshots label="Imagens do jogo" images={screenshots} />
   <section class="facts" aria-label="Sobre o jogo">
     <div><h2>Jogue offline</h2><p>A partida roda sem internet. Sem conta para começar.</p></div>
     <div><h2>Três mapas</h2><p>Neon Harbor, Cidade do Natal e Fazenda. Objetos para engolir e rivais para enfrentar.</p></div>

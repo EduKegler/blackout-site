@@ -37,7 +37,12 @@ for (const route of routes) {
   }
   if (['index.html', 'pt/index.html'].includes(route)) {
     assert.equal(data.length, 1, `${route}: JSON-LD`);
-    assert.deepEqual(JSON.parse(data[0][1]).offers.map(offer => offer.url), stores);
+    const game = JSON.parse(data[0][1]);
+    assert.deepEqual(game.offers.map(offer => offer.url), stores);
+    const images = [...html.matchAll(/<img src="([^"]*)" alt="[^"]+" width="\d+" height="\d+" loading="lazy"/g)].map(match => `${origin}${match[1]}`);
+    assert.equal(images.length, 3, `${route}: imagens do jogo`);
+    assert.deepEqual(game.screenshot, images, `${route}: imagens do JSON-LD`);
+    assert.equal(game.image, `${origin}/share.jpg`);
     for (const store of stores) assert.ok(html.includes(`href="${store}"`), `${route}: link ausente ${store}`);
     assert.ok(html.includes(`<meta name="apple-itunes-app" content="app-id=${site.appStoreId}">`), `${route}: apple-itunes-app`);
   } else {
