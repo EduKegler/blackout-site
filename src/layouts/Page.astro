@@ -5,12 +5,13 @@ interface Props { title: string; description: string; lang?: 'pt' | 'en'; other?
 const { title, description, lang = 'en', other, noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const copy = {
-  pt: { html: 'pt-BR', prefix: '/pt', nav: ['Início', 'Suporte', 'Privacidade'], skip: 'Pular para o conteúdo', main: 'Navegação principal', home: 'Voidy, início', footer: 'Voidy · iPhone, iPad e Android', policy: 'Política de privacidade', switch: 'English', draft: 'Prévia local. Contato e política aguardam revisão antes da publicação.' },
-  en: { html: 'en', prefix: '', nav: ['Home', 'Support', 'Privacy'], skip: 'Skip to content', main: 'Main navigation', home: 'Voidy, home', footer: 'Voidy · iPhone, iPad and Android', policy: 'Privacy policy', switch: 'Português', draft: 'Local preview. Contact and policy are waiting for review before publishing.' },
+  pt: { html: 'pt-BR', prefix: '/pt', nav: ['Início', 'Suporte', 'Privacidade'], skip: 'Pular para o conteúdo', main: 'Navegação principal', home: 'Voidy, início', footer: 'Voidy · iPhone, iPad e Android', policy: 'Política de privacidade', share: 'Monstro roxo num buraco da rua mordendo um ônibus amarelo, ao lado do nome Voidy', switch: 'English', draft: 'Prévia local. Contato e política aguardam revisão antes da publicação.' },
+  en: { html: 'en', prefix: '', nav: ['Home', 'Support', 'Privacy'], skip: 'Skip to content', main: 'Main navigation', home: 'Voidy, home', footer: 'Voidy · iPhone, iPad and Android', policy: 'Privacy policy', share: 'Purple monster in a hole in the road biting a yellow bus, next to the name Voidy', switch: 'Português', draft: 'Local preview. Contact and policy are waiting for review before publishing.' },
 }[lang];
 const root = `${base}${copy.prefix}`;
 const links = [[copy.nav[0], `${root}/`], [copy.nav[1], `${root}/support/`], [copy.nav[2], `${root}/privacy/`]];
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const shareImage = new URL('/share.jpg', Astro.site).href;
 const translation = other && new URL(other, Astro.site).href;
 const [english, portuguese] = lang === 'pt' ? [translation, canonical] : [canonical, translation];
 const alternates = translation ? [['en', english], ['pt-BR', portuguese], ['x-default', english]] : [];
@@ -36,7 +37,11 @@ const draft = !site.publicationApproved || !site.privacyReviewed || !site.email 
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
       <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
-      <meta name="twitter:card" content="summary" />
+      <meta property="og:image" content={shareImage} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={copy.share} />
+      <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
     </Fragment>}

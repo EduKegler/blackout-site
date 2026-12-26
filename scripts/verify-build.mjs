@@ -1,4 +1,4 @@
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import site from '../site.config.json' with { type: 'json' };
 
@@ -29,6 +29,9 @@ for (const route of routes) {
     for (const [hreflang, target] of [['en', english], ['pt-BR', `/pt${english}`], ['x-default', english]]) {
       assert.ok(html.includes(`<link rel="alternate" hreflang="${hreflang}" href="${origin}${target}">`), `${route}: hreflang ${hreflang}`);
     }
+    assert.ok(html.includes(`<meta property="og:image" content="${origin}/share.jpg">`), `${route}: og:image`);
+    assert.match(html, /<meta property="og:image:alt" content="[^"]+">/);
+    assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image">'), `${route}: twitter:card`);
     const description = html.match(/<meta name="description" content="([^"]*)"/)[1];
     assert.ok(description.length <= 155, `${route}: descrição com ${description.length} caracteres`);
   }
@@ -53,6 +56,7 @@ for (const route of routes) {
     await readFile(`dist/${relative}${relative.endsWith('/') || !relative ? 'index.html' : ''}`);
   }
 }
+assert.ok((await stat('dist/share.jpg')).size <= 300_000, 'share.jpg com mais de 300 KB');
 const ads = await readFile('dist/app-ads.txt', 'utf8');
 assert.ok(ads.split('\n').includes('google.com, pub-4706417285476926, DIRECT, f08c47fec0942fa0'), 'app-ads.txt sem a linha do AdMob');
 for (const route of ['privacy/index.html', 'pt/privacy/index.html']) {

@@ -58,7 +58,7 @@ To revert, open a PR with `git revert <commit>`, validate, merge and publish aga
 
 ## Indexing
 
-The site was hidden from search until the game was out. Now the six pages are open to search engines and only the 404 keeps `noindex`. Each page has a canonical URL, `hreflang` links to its translation, and Open Graph and Twitter tags. There is no share image yet, because the repository has none. The home pages also carry the App Store banner tag and JSON-LD with both store links.
+The site was hidden from search until the game was out. Now the six pages are open to search engines and only the 404 keeps `noindex`. Each page has a canonical URL, `hreflang` links to its translation, and Open Graph and Twitter tags. The share image is `public/share.jpg` (1200x630), made from the game's App Store icon and used in both languages. The home pages also carry the App Store banner tag and JSON-LD with both store links.
 
 `robots.txt`, `sitemap.xml` and `llms.txt` are built from `src/pages`. When a page is added or removed, update `paths` in `src/site.ts`; `verify` compares the sitemap with the list of routes it checks.
 
