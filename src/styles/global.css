@@ -22,6 +22,8 @@ h1 { font-size: clamp(2.7rem, 5.5vw, 4.5rem); margin: 0 0 26px; }
 h1 span { color: var(--accent); }
 .lead { font-size: 1.2rem; color: var(--muted); max-width: 510px; line-height: 1.6; }
 .button { display: inline-flex; align-items: center; gap: 24px; background: var(--accent); color: #151b10; padding: 14px 22px; border-radius: 6px; text-decoration: none; margin-top: 16px; font-weight: 600; }
+.stores { display: flex; flex-wrap: wrap; gap: 0 12px; }.stores .button { gap: 12px; }
+.note { color: var(--muted); font-size: .95rem; margin: 20px 0 0; }
 .button:hover { background: #e1f4c8; color: #151b10; }
 .orbit { width: 100%; aspect-ratio: 1; position: relative; border: 1px solid #363e33; border-radius: 50%; background: radial-gradient(circle, #c8e89c0d 0%, transparent 66%); }
 .orbit::before { content: ''; position: absolute; inset: 15%; border: 1px solid #363e33; border-radius: 50%; }

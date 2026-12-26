@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import site from '../site.config.json' with { type: 'json' };
 
 const base = '/';
+const origin = `https://${site.domain}`;
+const stores = [`https://apps.apple.com/app/id${site.appStoreId}`, `https://play.google.com/store/apps/details?id=${site.googlePlayId}`];
 const routes = ['index.html', 'support/index.html', 'privacy/index.html', '404.html', 'pt/index.html', 'pt/support/index.html', 'pt/privacy/index.html'];
 for (const route of routes) {
   const html = await readFile(`dist/${route}`, 'utf8');
@@ -10,9 +12,33 @@ for (const route of routes) {
   const prefix = portuguese ? `${base}pt/` : base;
   assert.match(html, portuguese ? /<html lang="pt-BR"/ : /<html lang="en"/);
   assert.equal((html.match(/<h1[ >]/g) || []).length, 1);
-  assert.ok(!/<script\b|<form\b/i.test(html), `${route}: script ou formulário inesperado`);
-  for (const crawler of ['robots', 'googlebot', 'bingbot']) {
-    assert.match(html, new RegExp(`<meta name="${crawler}" content="noindex, nofollow,`));
+  const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
+  assert.equal((html.match(/<script\b/gi) || []).length, data.length, `${route}: script inesperado`);
+  assert.ok(!/<form\b/i.test(html), `${route}: formulário inesperado`);
+  if (route === '404.html') {
+    for (const crawler of ['robots', 'googlebot', 'bingbot']) {
+      assert.match(html, new RegExp(`<meta name="${crawler}" content="noindex, nofollow,`));
+    }
+    assert.ok(!/rel="canonical"|hreflang=/.test(html), `${route}: canonical ou hreflang na 404`);
+  } else {
+    assert.ok(!/<meta name="(robots|googlebot|bingbot)"/.test(html), `${route}: bloqueio de indexação`);
+    const path = `/${route.replace('index.html', '')}`;
+    const english = path.replace('/pt/', '/');
+    assert.ok(html.includes(`<link rel="canonical" href="${origin}${path}">`), `${route}: canonical`);
+    assert.ok(html.includes(`<meta property="og:url" content="${origin}${path}">`), `${route}: og:url`);
+    for (const [hreflang, target] of [['en', english], ['pt-BR', `/pt${english}`], ['x-default', english]]) {
+      assert.ok(html.includes(`<link rel="alternate" hreflang="${hreflang}" href="${origin}${target}">`), `${route}: hreflang ${hreflang}`);
+    }
+    const description = html.match(/<meta name="description" content="([^"]*)"/)[1];
+    assert.ok(description.length <= 155, `${route}: descrição com ${description.length} caracteres`);
+  }
+  if (['index.html', 'pt/index.html'].includes(route)) {
+    assert.equal(data.length, 1, `${route}: JSON-LD`);
+    assert.deepEqual(JSON.parse(data[0][1]).offers.map(offer => offer.url), stores);
+    for (const store of stores) assert.ok(html.includes(`href="${store}"`), `${route}: link ausente ${store}`);
+    assert.ok(html.includes(`<meta name="apple-itunes-app" content="app-id=${site.appStoreId}">`), `${route}: apple-itunes-app`);
+  } else {
+    assert.equal(data.length, 0, `${route}: JSON-LD fora do início`);
   }
   assert.ok(!html.includes('Prévia local'), `${route}: aviso de prévia no build aprovado`);
   if (/(^|\/)(support|privacy)\//.test(route)) {
@@ -36,5 +62,12 @@ for (const route of ['privacy/index.html', 'pt/privacy/index.html']) {
 }
 const files = await readdir('dist', { recursive: true });
 assert.ok(!files.some(file => file.endsWith('.js')), 'JavaScript publicado no navegador');
-assert.ok(!files.some(file => /sitemap|feed|rss/i.test(file)), 'Arquivo de descoberta publicado');
-console.log('Sete páginas e o app-ads.txt verificados: links/assets, bloqueios de indexação permanentes, sem sitemap, JavaScript ou formulário.');
+const pages = routes.filter(route => route !== '404.html').map(route => `${origin}/${route.replace('index.html', '')}`);
+const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]).sort(), pages.sort(), 'sitemap.xml diferente das páginas');
+const robots = await readFile('dist/robots.txt', 'utf8');
+assert.ok(!/^Disallow/m.test(robots), 'robots.txt bloqueia páginas');
+assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`), 'robots.txt sem o sitemap');
+const llms = await readFile('dist/llms.txt', 'utf8');
+assert.ok(llms.trimEnd().split('\n').length < 15, 'llms.txt com 15 linhas ou mais');
+console.log('Sete páginas verificadas: links/assets, lojas, canonical, hreflang e JSON-LD, 404 fora da busca, sem JavaScript ou formulário. app-ads.txt, robots.txt, sitemap.xml e llms.txt conferidos.');

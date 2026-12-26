@@ -1,8 +1,8 @@
 ---
 import site from '../../site.config.json';
 import '../styles/global.css';
-interface Props { title: string; description: string; lang?: 'pt' | 'en'; other?: string; }
-const { title, description, lang = 'en', other } = Astro.props;
+interface Props { title: string; description: string; lang?: 'pt' | 'en'; other?: string; noindex?: boolean; }
+const { title, description, lang = 'en', other, noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const copy = {
   pt: { html: 'pt-BR', prefix: '/pt', nav: ['Início', 'Suporte', 'Privacidade'], skip: 'Pular para o conteúdo', main: 'Navegação principal', home: 'Voidy, início', footer: 'Voidy · iPhone, iPad e Android', policy: 'Política de privacidade', switch: 'English', draft: 'Prévia local. Contato e política aguardam revisão antes da publicação.' },
@@ -10,6 +10,10 @@ const copy = {
 }[lang];
 const root = `${base}${copy.prefix}`;
 const links = [[copy.nav[0], `${root}/`], [copy.nav[1], `${root}/support/`], [copy.nav[2], `${root}/privacy/`]];
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const translation = other && new URL(other, Astro.site).href;
+const [english, portuguese] = lang === 'pt' ? [translation, canonical] : [canonical, translation];
+const alternates = translation ? [['en', english], ['pt-BR', portuguese], ['x-default', english]] : [];
 const draft = !site.publicationApproved || !site.privacyReviewed || !site.email || !site.responsible;
 ---
 <!doctype html>
@@ -18,11 +22,26 @@ const draft = !site.publicationApproved || !site.privacyReviewed || !site.email 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, max-snippet:0, max-image-preview:none, max-video-preview:0" />
-    <meta name="googlebot" content="noindex, nofollow, nosnippet, noimageindex, max-snippet:0, max-image-preview:none, max-video-preview:0" />
-    <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
     <meta name="referrer" content="no-referrer" />
-    <title>{title} | Voidy</title>
+    <title>{title}</title>
+    {noindex ? <Fragment>
+      <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, max-snippet:0, max-image-preview:none, max-video-preview:0" />
+      <meta name="googlebot" content="noindex, nofollow, nosnippet, noimageindex, max-snippet:0, max-image-preview:none, max-video-preview:0" />
+      <meta name="bingbot" content="noindex, nofollow, noarchive, nosnippet" />
+    </Fragment> : <Fragment>
+      <link rel="canonical" href={canonical} />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="Voidy" />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
+      <meta name="twitter:card" content="summary" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+    </Fragment>}
+    {alternates.map(([hreflang, href]) => <link rel="alternate" hreflang={hreflang} href={href} />)}
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#content">{copy.skip}</a>

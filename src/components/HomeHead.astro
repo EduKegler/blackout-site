@@ -1,0 +1,22 @@
+---
+import site from '../../site.config.json';
+import { appStoreUrl, googlePlayUrl } from '../site';
+interface Props { description: string; genre: string[]; }
+const { description, genre } = Astro.props;
+const free = { '@type': 'Offer', price: '0', priceCurrency: 'USD' };
+const game = {
+  '@context': 'https://schema.org',
+  '@type': ['VideoGame', 'MobileApplication'],
+  name: 'Voidy',
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  description,
+  genre,
+  applicationCategory: 'GameApplication',
+  gamePlatform: ['iPhone', 'iPad', 'Android'],
+  operatingSystem: 'iOS, iPadOS, Android',
+  sameAs: [appStoreUrl, googlePlayUrl],
+  offers: [{ ...free, url: appStoreUrl }, { ...free, url: googlePlayUrl }],
+};
+---
+<meta name="apple-itunes-app" content={`app-id=${site.appStoreId}`} />
+<script is:inline type="application/ld+json" set:html={JSON.stringify(game)} />
