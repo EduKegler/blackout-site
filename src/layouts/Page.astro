@@ -11,7 +11,7 @@ const copy = {
 const root = `${base}${copy.prefix}`;
 const links = [[copy.nav[0], `${root}/`], [copy.nav[1], `${root}/support/`], [copy.nav[2], `${root}/privacy/`]];
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const shareImage = new URL('/share.jpg', Astro.site).href;
+const shareImage = new URL(lang === 'pt' ? '/share-pt.jpg' : '/share.jpg', Astro.site).href;
 const translation = other && new URL(other, Astro.site).href;
 const [english, portuguese] = lang === 'pt' ? [translation, canonical] : [canonical, translation];
 const alternates = translation ? [['en', english], ['pt-BR', portuguese], ['x-default', english]] : [];
