@@ -60,6 +60,8 @@ To revert, open a PR with `git revert <commit>`, validate, merge and publish aga
 
 The site was hidden from search until the game was out. Now the six pages are open to search engines and only the 404 keeps `noindex`. Each of those six pages has a canonical URL, `hreflang` links to its translation, and Open Graph and Twitter tags. The share image is `public/share.jpg` (1200x630), made from the game's App Store icon and used in both languages. The game pictures in `public/screenshots` are the first three iPhone screenshots of the US (`en-`) and Brazilian (`pt-`) App Store listings. The home pages also carry the App Store banner tag and JSON-LD with both store links.
 
+Each game picture has five widths. The plain name is 780 px, for phones at 3x, and `-300`, `-460`, `-520` and `-600` are for smaller or less dense screens. All of them are resized from the original 1287x2796 store screenshots, never from the 780 px file. `sizes` in `src/components/Screenshots.astro` repeats the widths of `.screenshots` in `global.css`, so change both together.
+
 The site icons are also made from the App Store icon. `public/apple-touch-icon.png` (180x180) is the whole picture. `public/favicon.ico` (32 and 48 px) and `public/icon-192.png` are a close crop of the face, so it still reads in a browser tab.
 
 `robots.txt`, `sitemap.xml` and `llms.txt` are built from `src/pages`. When a page is added or removed, update `pages` in `src/site.ts`; `verify` compares the sitemap with the list of routes it checks. When a page's own text, links or images change, update its `lastmod` in the same list. It is written by hand, never taken from the build date.

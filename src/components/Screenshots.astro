@@ -1,7 +1,10 @@
 ---
 interface Props { label: string; images: { src: string; alt: string }[]; }
 const { label, images } = Astro.props;
+// Same steps as `.screenshots` in global.css: 260px up to 700px wide, then a third of the row, 300px at most.
+const sizes = '(max-width: 700px) 260px, (max-width: 1043px) calc((100vw - 144px) / 3), 300px';
+const srcset = (src: string) => [...[300, 460, 520, 600].map(width => `${src.replace('.webp', `-${width}.webp`)} ${width}w`), `${src} 780w`].join(', ');
 ---
 <section class="screenshots" aria-label={label} tabindex="0">
-  {images.map(({ src, alt }) => <img src={src} alt={alt} width="780" height="1695" loading="lazy" decoding="async" />)}
+  {images.map(({ src, alt }) => <img src={src} alt={alt} width="780" height="1695" loading="lazy" decoding="async" srcset={srcset(src)} sizes={sizes} />)}
 </section>
