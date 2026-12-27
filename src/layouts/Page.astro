@@ -25,6 +25,9 @@ const draft = !site.publicationApproved || !site.privacyReviewed || !site.email 
     <meta name="description" content={description} />
     <meta name="referrer" content="no-referrer" />
     <title>{title}</title>
+    <link rel="icon" href={`${base}/favicon.ico`} sizes="32x32 48x48" />
+    <link rel="icon" href={`${base}/icon-192.png`} type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
     {noindex ? <Fragment>
       <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, max-snippet:0, max-image-preview:none, max-video-preview:0" />
       <meta name="googlebot" content="noindex, nofollow, nosnippet, noimageindex, max-snippet:0, max-image-preview:none, max-video-preview:0" />
