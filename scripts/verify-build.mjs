@@ -74,6 +74,9 @@ assert.ok(!files.some(file => file.endsWith('.js')), 'JavaScript publicado no na
 const pages = routes.filter(route => route !== '404.html').map(route => `${origin}/${route.replace('index.html', '')}`);
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');
 assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]).sort(), pages.sort(), 'sitemap.xml diferente das páginas');
+const dates = [...sitemap.matchAll(/<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod><\/url>/g)].map(match => match[1]);
+assert.equal(dates.length, pages.length, 'sitemap.xml: página sem lastmod');
+for (const date of dates) assert.ok(new Date(date) <= new Date(), `sitemap.xml: lastmod inválido ou no futuro ${date}`);
 const robots = await readFile('dist/robots.txt', 'utf8');
 assert.ok(!/^Disallow/m.test(robots), 'robots.txt bloqueia páginas');
 assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`), 'robots.txt sem o sitemap');
