@@ -15,6 +15,9 @@ for (const route of routes) {
   const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
   assert.equal((html.match(/<script\b/gi) || []).length, data.length, `${route}: script inesperado`);
   assert.ok(!/<form\b/i.test(html), `${route}: formulário inesperado`);
+  for (const [rel, file] of [['icon', 'favicon.ico'], ['icon', 'icon-192.png'], ['apple-touch-icon', 'apple-touch-icon.png']]) {
+    assert.ok(html.includes(`<link rel="${rel}" href="${base}${file}"`), `${route}: falta ${file}`);
+  }
   if (route === '404.html') {
     for (const crawler of ['robots', 'googlebot', 'bingbot']) {
       assert.match(html, new RegExp(`<meta name="${crawler}" content="noindex, nofollow,`));
