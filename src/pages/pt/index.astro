@@ -12,7 +12,7 @@ const screenshots = [
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Page lang="pt" title="Voidy: jogo de buraco negro para iPhone e Android" description={description} other="/">
-  <HomeHead slot="head" description={description} screenshots={screenshots.map(({ src }) => src)} genre={['Casual', 'Ação']} />
+  <HomeHead slot="head" lang="pt" description={description} screenshots={screenshots.map(({ src }) => src)} genre={['Casual', 'Ação']} />
   <section class="hero">
     <div>
       <p class="eyebrow">iPhone, iPad e Android.</p>
