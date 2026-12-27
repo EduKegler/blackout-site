@@ -19,6 +19,15 @@ const game = {
   sameAs: [appStoreUrl, googlePlayUrl],
   offers: [{ ...free, url: appStoreUrl }, { ...free, url: googlePlayUrl }],
 };
+// Google reads the site name from the root home page only, so /pt/ does not get this.
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Voidy',
+  url: new URL('/', Astro.site).href,
+};
+const jsonLd = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
 ---
 <meta name="apple-itunes-app" content={`app-id=${site.appStoreId}`} />
-<script is:inline type="application/ld+json" set:html={JSON.stringify(game)} />
+<script is:inline type="application/ld+json" set:html={jsonLd(game)} />
+{Astro.url.pathname === '/' && <script is:inline type="application/ld+json" set:html={jsonLd(website)} />}

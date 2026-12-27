@@ -39,8 +39,9 @@ for (const route of routes) {
     assert.ok(description.length <= 155, `${route}: descrição com ${description.length} caracteres`);
   }
   if (['index.html', 'pt/index.html'].includes(route)) {
-    assert.equal(data.length, 1, `${route}: JSON-LD`);
-    const game = JSON.parse(data[0][1]);
+    const [game, ...others] = data.map(match => JSON.parse(match[1]));
+    const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Voidy', url: `${origin}/` };
+    assert.deepEqual(others, portuguese ? [] : [website], `${route}: JSON-LD do site`);
     assert.deepEqual(game.offers.map(offer => offer.url), stores);
     const images = [...html.matchAll(/<img src="([^"]*)" alt="[^"]+" width="\d+" height="\d+" loading="lazy"/g)].map(match => `${origin}${match[1]}`);
     assert.equal(images.length, 3, `${route}: imagens do jogo`);
