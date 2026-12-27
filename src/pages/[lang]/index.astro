@@ -1,0 +1,40 @@
+---
+import Page from '../../layouts/Page.astro';
+import HomeHead from '../../components/HomeHead.astro';
+import Screenshots from '../../components/Screenshots.astro';
+import { locales, strings } from '../../locales';
+import { appStoreUrl, googlePlayUrl } from '../../site';
+export const getStaticPaths = () => locales.map(lang => ({ params: { lang }, props: { lang } }));
+const { lang } = Astro.props;
+const t = strings(lang);
+// The pictures are the English ones, so the caption written on them stays in English.
+const screenshots = [
+  { src: '/screenshots/en-1.webp', alt: `${t.shot1_alt} Caption: Swallow!` },
+  { src: '/screenshots/en-2.webp', alt: `${t.shot2_alt} Caption: Grow!` },
+  { src: '/screenshots/en-3.webp', alt: `${t.shot3_alt} Caption: City life!` },
+];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Page lang={lang} title={t.title} description={t.description}>
+  <HomeHead slot="head" lang={lang} description={t.description} screenshots={screenshots.map(({ src }) => src)} />
+  <section class="hero">
+    <div>
+      <p class="eyebrow">{t.platforms}</p>
+      <h1>{t.h1_1}<br />{t.h1_2}<br /><span>{t.h1_3}</span></h1>
+      <p class="lead">{t.lead}</p>
+      <div class="stores">
+        <a class="button" href={appStoreUrl}>App Store <span aria-hidden="true">↗</span></a>
+        <a class="button" href={googlePlayUrl}>Google Play <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="note">{t.free} <a href={`${base}/${lang}/support/`}>{t.help}</a></p>
+    </div>
+    <div class="orbit" aria-hidden="true"><div class="hole"></div><span class="object one"></span><span class="object two"></span><span class="object three"></span></div>
+  </section>
+  <Screenshots label={t.aria_shots} images={screenshots} />
+  <section class="facts" aria-label={t.aria_about}>
+    <div><h2>{t.f1_t}</h2><p>{t.f1_b}</p></div>
+    <div><h2>{t.f2_t}</h2><p>{t.f2_b}</p></div>
+    <div><h2>{t.f3_t}</h2><p>{t.f3_b}</p></div>
+  </section>
+  <section class="resource"><h2>{t.data_t}</h2><p>{t.data_b}</p><a href={`${base}/privacy/`} hreflang="en">{t.data_link} <span aria-hidden="true">↗</span></a></section>
+</Page>

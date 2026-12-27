@@ -24,7 +24,11 @@ npm run preview
 
 ## Content and policy
 
-`src/pages/privacy.astro` (English, the default) and `src/pages/pt/privacy.astro` (Portuguese) are the source of the public policy, and the support and home pages follow the same pair. The text comes from the game's code and SDKs on iPhone, iPad and Android: GameAnalytics and Sentry only after consent on first launch, AdMob with Apple's tracking prompt for adults on iOS and without personalization on Android, age on first launch, the No ads purchase and, on Android, Unity IAP. The policy has to match the Google Play Data safety form. When the game changes what it collects or shows, update both languages in the same PR and change the date in `site.config.json`.
+`src/pages/privacy.astro` (English, the default) and `src/pages/pt/privacy.astro` (Portuguese) are the source of the public policy, and the support and home pages follow the same pair.
+
+Home and support also exist in Spanish, French, Hindi, Indonesian, Turkish and Vietnamese, the other languages of the game. `src/pages/[lang]` builds them from one text file per language in `src/locales`. The map names in `src/locales/index.ts` are the ones the game shows. When the English home or support text changes, change these files too. The policy is not translated: these pages link to the English one and say so.
+
+The policy text comes from the game's code and SDKs on iPhone, iPad and Android: GameAnalytics and Sentry only after consent on first launch, AdMob with Apple's tracking prompt for adults on iOS and without personalization on Android, age on first launch, the No ads purchase and, on Android, Unity IAP. The policy has to match the Google Play Data safety form. When the game changes what it collects or shows, update both languages in the same PR and change the date in `site.config.json`.
 
 Before publishing, Eduardo reviews the name, contact, text and how support runs, including the legal basis and deletion of messages.
 
@@ -40,6 +44,7 @@ Target: the public repository `EduKegler/blackout-site`, on the custom domain `v
 * `https://voidy.kegler.dev/support/`
 * `https://voidy.kegler.dev/privacy/`
 * the same three in Portuguese, under `/pt/`
+* home and support in six more languages, under `/es/`, `/fr/`, `/hi/`, `/id/`, `/tr/` and `/vi/`
 * `https://voidy.kegler.dev/app-ads.txt`, `robots.txt`, `sitemap.xml` and `llms.txt`
 
 Eduardo approved the policy and publication on 2026-10-01. The `.github/workflows/pages.yml` workflow only runs on manual dispatch, after merging to main. Settings → Pages → Source uses GitHub Actions. It only builds and publishes the site; it does not run the game's CI or review.
@@ -58,7 +63,7 @@ To revert, open a PR with `git revert <commit>`, validate, merge and publish aga
 
 ## Indexing
 
-The site was hidden from search until the game was out. Now the six pages are open to search engines and only the 404 keeps `noindex`. Each of those six pages has a canonical URL, `hreflang` links to its translation, and Open Graph and Twitter tags. The share images are `public/share.jpg` (English) and `public/share-pt.jpg` (Portuguese), both 1200x630 and made from the game's App Store icon. The game pictures in `public/screenshots` are the first three iPhone screenshots of the US (`en-`) and Brazilian (`pt-`) App Store listings. The home pages also carry the App Store banner tag and JSON-LD with both store links.
+The site was hidden from search until the game was out. Now every page is open to search engines and only the 404 keeps `noindex`. Each page has a canonical URL, `hreflang` links to itself and to its translations (eight languages for home and support, two for privacy), and Open Graph and Twitter tags. The share images are `public/share.jpg` (English) and `public/share-pt.jpg` (Portuguese), both 1200x630 and made from the game's App Store icon. The game pictures in `public/screenshots` are the first three iPhone screenshots of the US (`en-`) and Brazilian (`pt-`) App Store listings. The six languages in `src/locales` use the English pictures, because the stores have none for them. The home pages also carry the App Store banner tag and JSON-LD with both store links.
 
 Each game picture has five widths. The plain name is 780 px, for phones at 3x, and `-300`, `-460`, `-520` and `-600` are for smaller or less dense screens. All of them are resized from the original 1287x2796 store screenshots, never from the 780 px file. `sizes` in `src/components/Screenshots.astro` repeats the widths of `.screenshots` in `global.css`, so change both together.
 

@@ -1,5 +1,8 @@
 import type { APIRoute } from 'astro';
-import { appStoreUrl, googlePlayUrl } from '../site';
+import { appStoreUrl, googlePlayUrl, languages } from '../site';
+
+const englishNames = new Intl.DisplayNames('en', { type: 'language' });
+const others = Object.entries(languages).filter(([code]) => code !== 'en');
 
 export const GET: APIRoute = ({ site }) => new Response(`# Voidy
 
@@ -7,7 +10,7 @@ export const GET: APIRoute = ({ site }) => new Response(`# Voidy
 
 Three maps, fifteen rivals per match. You can play offline without an account. Free, with ads between matches.
 
-- [Home](${new URL('/', site)}): also in [Portuguese](${new URL('/pt/', site)})
+- [Home](${new URL('/', site)}): also in ${others.map(([code, { prefix }]) => `[${englishNames.of(code)}](${new URL(`${prefix}/`, site)})`).join(', ')}
 - [App Store](${appStoreUrl})
 - [Google Play](${googlePlayUrl})
 - [Support](${new URL('/support/', site)})
