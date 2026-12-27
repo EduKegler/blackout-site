@@ -45,6 +45,9 @@ for (const route of routes) {
     const images = [...html.matchAll(/<img src="([^"]*)" alt="[^"]+" width="\d+" height="\d+" loading="lazy"/g)].map(match => `${origin}${match[1]}`);
     assert.equal(images.length, 3, `${route}: imagens do jogo`);
     assert.deepEqual(game.screenshot, images, `${route}: imagens do JSON-LD`);
+    const sets = [...html.matchAll(/ srcset="([^"]*)" sizes="[^"]+"/g)].map(match => match[1].split(', '));
+    assert.deepEqual(sets.map(set => `${origin}${set.at(-1).split(' ')[0]}`), images, `${route}: srcset`);
+    for (const candidate of sets.flat()) await readFile(`dist${candidate.split(' ')[0]}`);
     assert.equal(game.image, `${origin}/share.jpg`);
     for (const store of stores) assert.ok(html.includes(`href="${store}"`), `${route}: link ausente ${store}`);
     assert.ok(html.includes(`<meta name="apple-itunes-app" content="app-id=${site.appStoreId}">`), `${route}: apple-itunes-app`);
