@@ -26,7 +26,7 @@ npm run preview
 
 `src/pages/privacy.astro` (English, the default) and `src/pages/pt/privacy.astro` (Portuguese) are the source of the public policy, and the support and home pages follow the same pair.
 
-Home and support also exist in Spanish, French, Hindi, Indonesian, Turkish and Vietnamese, the other languages of the game. `src/pages/[lang]` builds them from one text file per language in `src/locales`. The map names in `src/locales/index.ts` are the ones the game shows. When the English home or support text changes, change these files too. The policy is not translated: these pages link to the English one and say so.
+Home and support also exist in Spanish, French, Hindi, Indonesian, Turkish and Vietnamese, the other languages of the game. `src/pages/[lang]` builds them from one text file per language in `src/locales`. The map names in them are the ones the game shows. When the English home or support text changes, change these files too. The policy is not translated: these pages link to the English one and say so.
 
 The policy text comes from the game's code and SDKs on iPhone, iPad and Android: GameAnalytics and Sentry only after consent on first launch, AdMob with Apple's tracking prompt for adults on iOS and without personalization on Android, age on first launch, the No ads purchase and, on Android, Unity IAP. The policy has to match the Google Play Data safety form. When the game changes what it collects or shows, update both languages in the same PR and change the date in `site.config.json`.
 

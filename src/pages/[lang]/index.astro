@@ -6,7 +6,7 @@ import { locales, strings } from '../../locales';
 import { appStoreUrl, googlePlayUrl } from '../../site';
 export const getStaticPaths = () => locales.map(lang => ({ params: { lang }, props: { lang } }));
 const { lang } = Astro.props;
-const t = strings(lang);
+const t = strings[lang];
 // The pictures are the English ones, so the caption written on them stays in English.
 const screenshots = [
   { src: '/screenshots/en-1.webp', alt: `${t.shot1_alt} Caption: Swallow!` },
@@ -16,7 +16,7 @@ const screenshots = [
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Page lang={lang} title={t.title} description={t.description}>
-  <HomeHead slot="head" lang={lang} description={t.description} screenshots={screenshots.map(({ src }) => src)} />
+  <HomeHead slot="head" lang={lang} description={t.description} screenshots={screenshots.map(({ src }) => src)} genre={t.genre} />
   <section class="hero">
     <div>
       <p class="eyebrow">{t.platforms}</p>

@@ -1,7 +1,7 @@
 ---
 import site from '../../site.config.json';
 import { appStoreUrl, googlePlayUrl, shareImage, type Lang } from '../site';
-interface Props { lang?: Lang; description: string; genre?: string[]; screenshots: string[]; }
+interface Props { lang?: Lang; description: string; genre: string[]; screenshots: string[]; }
 const { lang = 'en', description, genre, screenshots } = Astro.props;
 const free = { '@type': 'Offer', price: '0', priceCurrency: 'USD' };
 const game = {

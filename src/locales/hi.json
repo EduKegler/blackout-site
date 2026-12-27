@@ -15,13 +15,13 @@
  "h1_1": "Three maps.",
  "h1_2": "Fifteen rivals.",
  "h1_3": "Your black hole.",
- "lead": "Swallow the city, grow, and devour smaller rivals before time runs out. {CITY}, {XMAS} and {FARM}.",
+ "lead": "Swallow the city, grow, and devour smaller rivals before time runs out. Neon Harbor, क्रिसमस नगर and खेत.",
  "free": "Free, with ads between matches.",
  "help": "Need help?",
  "f1_t": "Play offline",
  "f1_b": "Matches run without internet. No account to start.",
  "f2_t": "Three maps",
- "f2_b": "{CITY}, {XMAS} and {FARM}. Objects to swallow and rivals to face.",
+ "f2_b": "Neon Harbor, क्रिसमस नगर and खेत. Objects to swallow and rivals to face.",
  "f3_t": "Your way",
  "f3_b": "Adjust music, effects, vibration and language in the settings.",
  "data_t": "About your data",
@@ -38,5 +38,10 @@
  "sup_h1": "Support",
  "sup_contact": "Contact us",
  "sup_body": "Include your device model, the iOS, iPadOS or Android version, the game version and the steps to the problem. Do not send passwords or documents.",
- "sup_settings": "Settings are under the gear in the menu. See the {PRIVACY} for your data."
+ "sup_settings": "Settings are under the gear in the menu. See the {PRIVACY} for your data.",
+ "genre": [
+  "Casual",
+  "Action"
+ ],
+ "aria_language": "Language"
 }

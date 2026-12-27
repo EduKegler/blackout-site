@@ -51,6 +51,7 @@ for (const route of routes) {
     const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(match => match.slice(1));
     assert.deepEqual(alternates, [...translations.map(code => [languages[code].html, `${origin}${prefixOf(code)}${page}`]), ['x-default', `${origin}${base}${page}`]], `${route}: hreflang`);
     const switcher = html.match(/<details class="languages">(.*?)<\/details>/s)[1];
+    assert.match(switcher, new RegExp(`<summary aria-label="[^"]+: ${languages[lang].name}">`), `${route}: nome do seletor de idioma`);
     const options = [...switcher.matchAll(/<a href="([^"]+)" hreflang="([^"]+)" lang="([^"]+)"( aria-current="page")?>([^<]+)<\/a>/g)].map(match => match.slice(1));
     assert.deepEqual(options, translations.map(code => [`${prefixOf(code)}${page}`, languages[code].html, languages[code].html, code === lang ? ' aria-current="page"' : undefined, languages[code].name]), `${route}: seletor de idioma`);
     assert.ok(html.includes(`<meta property="og:locale" content="${languages[lang].og}">`), `${route}: og:locale`);
@@ -72,6 +73,7 @@ for (const route of routes) {
     const website = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Voidy', url: `${origin}/` };
     assert.deepEqual(others, lang === 'en' ? [website] : [], `${route}: JSON-LD do site`);
     assert.deepEqual(game.offers.map(offer => offer.url), stores);
+    assert.ok(game.genre.length === 2 && game.genre.every(Boolean), `${route}: genre do JSON-LD`);
     assert.equal(game.url, `${origin}${prefix}`, `${route}: url do JSON-LD`);
     assert.ok(html.includes(`<meta name="description" content="${game.description.replaceAll('&', '&#38;').replaceAll('"', '&#34;')}">`), `${route}: descrição do JSON-LD`);
     const images = [...html.matchAll(/<img src="([^"]*)" alt="[^"]+" width="\d+" height="\d+" loading="lazy"/g)].map(match => `${origin}${match[1]}`);

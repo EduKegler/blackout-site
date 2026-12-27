@@ -9,11 +9,11 @@ const { title, description, lang = 'en', noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { html, og, prefix } = languages[lang];
 const translated = (locale: Locale) => {
-  const t = strings(locale);
-  return { nav: [t.nav_home, t.nav_support, t.nav_privacy], skip: t.skip, main: t.aria_nav, home: t.aria_home, footer: t.footer, policy: t.footer_privacy, share: t.image_alt, draft: english.draft };
+  const t = strings[locale];
+  return { nav: [t.nav_home, t.nav_support, t.nav_privacy], skip: t.skip, main: t.aria_nav, home: t.aria_home, footer: t.footer, policy: t.footer_privacy, language: t.aria_language, share: t.image_alt, draft: english.draft };
 };
-const portuguese = { nav: ['Início', 'Suporte', 'Privacidade'], skip: 'Pular para o conteúdo', main: 'Navegação principal', home: 'Voidy, início', footer: 'Voidy · iPhone, iPad e Android', policy: 'Política de privacidade', share: 'Voidy, jogo de buraco negro para iPhone e Android. Num buraco na rua, um monstro roxo segura um ônibus amarelo junto à boca.', draft: 'Prévia local. Contato e política aguardam revisão antes da publicação.' };
-const english = { nav: ['Home', 'Support', 'Privacy'], skip: 'Skip to content', main: 'Main navigation', home: 'Voidy, home', footer: 'Voidy · iPhone, iPad and Android', policy: 'Privacy policy', share: 'Voidy, a black hole game for iPhone and Android. A purple monster in a hole in the road holds a yellow bus up to its mouth.', draft: 'Local preview. Contact and policy are waiting for review before publishing.' };
+const portuguese = { nav: ['Início', 'Suporte', 'Privacidade'], skip: 'Pular para o conteúdo', main: 'Navegação principal', home: 'Voidy, início', footer: 'Voidy · iPhone, iPad e Android', policy: 'Política de privacidade', language: 'Idioma', share: 'Voidy, jogo de buraco negro para iPhone e Android. Num buraco na rua, um monstro roxo segura um ônibus amarelo junto à boca.', draft: 'Prévia local. Contato e política aguardam revisão antes da publicação.' };
+const english = { nav: ['Home', 'Support', 'Privacy'], skip: 'Skip to content', main: 'Main navigation', home: 'Voidy, home', footer: 'Voidy · iPhone, iPad and Android', policy: 'Privacy policy', language: 'Language', share: 'Voidy, a black hole game for iPhone and Android. A purple monster in a hole in the road holds a yellow bus up to its mouth.', draft: 'Local preview. Contact and policy are waiting for review before publishing.' };
 const copy = lang === 'en' ? english : lang === 'pt' ? portuguese : translated(lang);
 const root = `${base}${prefix}`;
 const path = Astro.url.pathname.slice(root.length);
@@ -68,7 +68,7 @@ const draft = !site.publicationApproved || !site.privacyReviewed || !site.email 
       <a class="brand" href={`${root}/`} aria-label={copy.home}><span class="mark" aria-hidden="true"></span>Voidy</a>
       <nav aria-label={copy.main}>
         {links.map(({ label, href, hreflang }) => <a href={href} hreflang={hreflang} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>)}
-        {translations.length > 0 && <LanguageSwitcher lang={lang} path={path} translations={translations} />}
+        {translations.length > 0 && <LanguageSwitcher label={copy.language} lang={lang} path={path} translations={translations} />}
       </nav>
     </header>
     <main id="content" class="shell" tabindex="-1"><slot /></main>
